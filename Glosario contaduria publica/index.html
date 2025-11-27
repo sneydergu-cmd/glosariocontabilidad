@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Public Accounting Glossary</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <h1>Public Accounting Glossary</h1>
+    <div class="header-actions">
+      <button id="darkModeBtn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="controls">
+    <input id="searchInput" type="text" placeholder="Search terms..." />
+    <div class="control-buttons">
+      <button id="sortAZ">A → Z</button>
+      <button id="sortZA">Z → A</button>
+      <button id="addTermBtn">Add Term</button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Categories">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab" data-cat="assets">Assets</button>
+    <button class="tab" data-cat="liabilities">Liabilities</button>
+    <button class="tab" data-cat="equity">Equity</button>
+    <button class="tab" data-cat="revenues">Revenues</button>
+    <button class="tab" data-cat="expenses">Expenses</button>
+    <button class="tab" data-cat="books">Books</button>
+    <button class="tab" data-cat="balances">Balances</button>
+    <button class="tab" data-cat="favorites">⭐ Favorites</button>
+  </nav>
+
+  <section id="glossary" class="glossary" aria-live="polite"></section>
+</main>
+
+<!-- Add/Edit Modal -->
+<div id="termModal" class="modal" aria-hidden="true">
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Add New Term</h2>
+    <label>
+      Term
+      <input id="termInput" type="text" />
+    </label>
+    <label>
+      Pronunciation (optional)
+      <input id="pronInput" type="text" />
+    </label>
+    <label>
+      Definition
+      <textarea id="defInput" rows="4"></textarea>
+    </label>
+    <label>
+      Category
+      <select id="catInput">
+        <option value="assets">Assets</option>
+        <option value="liabilities">Liabilities</option>
+        <option value="equity">Equity</option>
+        <option value="revenues">Revenues</option>
+        <option value="expenses">Expenses</option>
+        <option value="books">Books</option>
+        <option value="balances">Balances</option>
+      </select>
+    </label>
+    <div class="modal-actions">
+      <button id="saveTermBtn">Save</button>
+      <button id="cancelTermBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
